@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechHunter | Pro Digital Services</title>
+
+<style>
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;}
+body{
+font-family:Inter,Segoe UI,Arial,sans-serif;
+background:#0b0f1a;
+color:#e5e7eb;
+}
+
+/* ===== HEADER ===== */
+header{
+position:sticky;
+top:0;
+z-index:100;
+background:rgba(11,15,26,.9);
+backdrop-filter:blur(8px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:16px 24px;
+border-bottom:1px solid #1f2937;
+}
+.logo h1{
+font-size:26px;
+font-weight:700;
+background:linear-gradient(90deg,#8b5cf6,#22d3ee);
+-webkit-background-clip:text;
+color:transparent;
+}
+nav a{
+margin-left:20px;
+color:#cbd5f5;
+text-decoration:none;
+font-weight:500;
+}
+nav a:hover{color:#22d3ee}
+
+/* ===== SECTION ===== */
+section{
+padding:90px 20px;
+}
+
+/* ===== CARD ===== */
+.card{
+max-width:1100px;
+margin:auto;
+background:#111827;
+border:1px solid #1f2937;
+border-radius:22px;
+padding:50px;
+}
+
+/* ===== TEXT ===== */
+h2{
+font-size:30px;
+margin-bottom:16px;
+background:linear-gradient(90deg,#8b5cf6,#22d3ee);
+-webkit-background-clip:text;
+color:transparent;
+}
+p{
+font-size:15.5px;
+line-height:1.9;
+color:#c7d2fe;
+margin-bottom:14px;
+}
+.tagline{
+color:#94a3b8;
+}
+
+/* ===== SERVICES ===== */
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:26px;
+margin-top:40px;
+}
+.service{
+background:#0b0f1a;
+border:1px solid #1f2937;
+border-radius:18px;
+padding:28px;
+cursor:pointer;
+transition:.35s ease;
+opacity:0;
+transform:translateY(30px);
+}
+.service.show{
+opacity:1;
+transform:translateY(0);
+}
+.service:hover{
+border-color:#8b5cf6;
+transform:translateY(-6px);
+}
+.service h3{
+font-size:20px;
+color:#e5e7eb;
+margin-bottom:10px;
+}
+.service p{
+font-size:14.5px;
+color:#a5b4fc;
+}
+
+/* ===== POPUP ===== */
+.popup-bg{
+position:fixed;
+inset:0;
+background:rgba(2,6,23,.85);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+.popup{
+background:#111827;
+border:1px solid #1f2937;
+border-radius:20px;
+max-width:460px;
+width:90%;
+padding:36px;
+text-align:center;
+animation:scaleIn .35s ease;
+}
+@keyframes scaleIn{
+from{opacity:0;transform:scale(.9)}
+to{opacity:1;transform:scale(1)}
+}
+.popup h2{
+font-size:22px;
+margin-bottom:12px;
+color:#22d3ee;
+}
+.popup p{
+font-size:15px;
+color:#cbd5f5;
+}
+
+/* ===== BUTTONS ===== */
+.btn{
+margin-top:14px;
+padding:12px 22px;
+border-radius:10px;
+border:none;
+font-weight:600;
+cursor:pointer;
+background:linear-gradient(90deg,#8b5cf6,#22d3ee);
+color:#020617;
+}
+.btn.close{
+background:#ef4444;
+color:#fff;
+margin-left:8px;
+}
+
+/* ===== STICKY CTA (AUTOMATION) ===== */
+.cta{
+position:fixed;
+bottom:90px;
+right:20px;
+background:linear-gradient(90deg,#8b5cf6,#22d3ee);
+color:#020617;
+padding:14px 20px;
+border-radius:14px;
+font-weight:700;
+text-decoration:none;
+animation:pulse 2s infinite;
+}
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(139,92,246,.6)}
+70%{box-shadow:0 0 0 20px rgba(139,92,246,0)}
+100%{box-shadow:0 0 0 0 rgba(139,92,246,0)}
+}
+
+/* ===== WHATSAPP ===== */
+.whatsapp{
+position:fixed;
+right:20px;
+bottom:20px;
+background:#22c55e;
+color:#fff;
+padding:16px;
+border-radius:50%;
+font-size:22px;
+text-decoration:none;
+}
+
+/* ===== FOOTER ===== */
+footer{
+text-align:center;
+padding:22px;
+color:#94a3b8;
+border-top:1px solid #1f2937;
+margin-top:60px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo"><h1>TechHunter</h1></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+<div class="card">
+<h2>WELCOME TO TECHHUNTER</h2>
+<p>
+A <b>professional digital service brand</b> delivering
+high-quality development, premium tools and automation-ready solutions.
+</p>
+<p class="tagline">Build smart • Launch fast • Scale like a pro</p>
+
+<h2 style="margin-top:50px">Our Services</h2>
+
+<div class="services">
+
+<div class="service" onclick="openPopup('Website & APK Development')">
+<h3>Website & APK Development</h3>
+<p>Modern websites + Android APK with clean UI & fast performance.</p>
+</div>
+
+<div class="service" onclick="openPopup('Premium Apps Membership')">
+<h3>Premium Apps Membership</h3>
+<p>Cheap access to Canva Pro, ChatGPT Plus, Netflix & more.</p>
+</div>
+
+<div class="service" onclick="openPopup('Hacking Tools & Scripts')">
+<h3>Hacking Tools & Scripts</h3>
+<p>Advanced tools for learning, testing & automation.</p>
+</div>
+
+<div class="service" onclick="openPopup('Video Editing Assets Pack')">
+<h3>Video Editing Assets Pack</h3>
+<p>Transitions, overlays, LUTs & professional assets.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="card">
+<h2>About TechHunter</h2>
+<p><b>Founder:</b> Aryan Kumar</p>
+<p>
+TechHunter helps creators & businesses with
+<b>reliable, scalable and affordable</b> digital solutions.
+</p>
+<p><b>WhatsApp:</b> +91 8393909925</p>
+</div>
+</section>
+
+<!-- POPUP -->
+<div class="popup-bg" id="popupBg">
+<div class="popup">
+<h2 id="popTitle"></h2>
+<p id="popDesc">Automation ready service. Click below to contact instantly.</p>
+<button class="btn" onclick="goWhatsApp()">Contact on WhatsApp</button>
+<button class="btn close" onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<!-- STICKY CTA -->
+<a class="cta" href="https://wa.me/918393909925" target="_blank">Hire Me</a>
+
+<a class="whatsapp" href="https://wa.me/918393909925" target="_blank">💬</a>
+
+<footer>
+© 2025 TechHunter • Designed & Developed by Aryan Kumar
+</footer>
+
+<script>
+let selectedService="";
+
+function openPopup(service){
+selectedService=service;
+document.getElementById("popTitle").innerText=service;
+document.getElementById("popupBg").style.display="flex";
+}
+function closePopup(){
+document.getElementById("popupBg").style.display="none";
+}
+function goWhatsApp(){
+const time=new Date().toLocaleString();
+const msg=`Hi, I am interested in ${selectedService}. Time: ${time}`;
+window.open(
+"https://wa.me/918393909925?text="+encodeURIComponent(msg),
+"_blank"
+);
+}
+
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){e.target.classList.add("show");}
+});
+},{threshold:0.2});
+document.querySelectorAll(".service").forEach(s=>observer.observe(s));
+</script>
+
+</body>
+</html>
